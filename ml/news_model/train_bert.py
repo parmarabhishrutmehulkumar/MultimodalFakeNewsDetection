@@ -57,7 +57,7 @@ def train_bert():
         weight_decay=0.01,
         logging_dir="./logs",
         logging_steps=10,
-        evaluation_strategy="epoch",
+        eval_strategy="epoch",
         save_strategy="no" # Don't save checkpoints to save space
     )
 
