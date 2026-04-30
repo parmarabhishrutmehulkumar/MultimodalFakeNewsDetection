@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veritas | Misinformation Detection System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <h1>VERITAS</h1>
+            </div>
+            <p class="tagline">Production-Grade AI Misinformation Guard</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="news">
+                <i class="fas fa-newspaper"></i> News Verify
+            </button>
+            <button class="tab-btn" data-tab="profile">
+                <i class="fas fa-user-shield"></i> Profile Audit
+            </button>
+            <button class="tab-btn" data-tab="image">
+                <i class="fas fa-image"></i> Image Forensic
+            </button>
+        </nav>
+
+        <main class="content">
+            <!-- News Section -->
+            <section id="news" class="tab-content active">
+                <div class="input-group">
+                    <label for="news-text">Analyze News Article Content</label>
+                    <textarea id="news-text" placeholder="Paste the news text here... (minimum 10 words)"></textarea>
+                    <button id="check-news-btn" class="primary-btn">Verify Authenticity</button>
+                </div>
+                <div id="news-result" class="result-card hidden"></div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="tab-content">
+                <div class="grid-form">
+                    <div class="input-field">
+                        <label>Username</label>
+                        <input type="text" id="prof-username" placeholder="@username">
+                    </div>
+                    <div class="input-field">
+                        <label>Followers</label>
+                        <input type="number" id="prof-followers" value="0">
+                    </div>
+                    <div class="input-field">
+                        <label>Following</label>
+                        <input type="number" id="prof-following" value="0">
+                    </div>
+                    <div class="input-field">
+                        <label>Posts</label>
+                        <input type="number" id="prof-posts" value="0">
+                    </div>
+                    <div class="input-field">
+                        <label>Account Age (Days)</label>
+                        <input type="number" id="prof-age" value="0">
+                    </div>
+                </div>
+                <button id="check-profile-btn" class="primary-btn">Analyze Profile Risk</button>
+                <div id="profile-result" class="result-card hidden"></div>
+            </section>
+
+            <!-- Image Section -->
+            <section id="image" class="tab-content">
+                <div class="upload-area" id="drop-zone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & Drop or Click to Upload Image</p>
+                    <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 5px;">Supports: JPG, PNG, WEBP, BMP, TIFF, GIF</p>
+                    <input type="file" id="image-upload" accept="image/*" hidden>
+                </div>
+                <div id="image-preview" class="hidden">
+                    <img src="" alt="Preview">
+                    <button id="check-image-btn" class="primary-btn">Run Forensic Analysis</button>
+                </div>
+                <div id="image-result" class="result-card hidden"></div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="db-status">
+                <span class="status-dot"></span> System Online
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification system -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/news.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/image.js"></script>
+</body>
+</html>
