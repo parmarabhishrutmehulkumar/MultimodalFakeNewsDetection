@@ -18,6 +18,7 @@ class NewsResponse(BaseModel):
     prediction: str
     confidence: float
     explanation: List[str]
+    sources: Optional[List[dict]] = []
 
 class ProfileResponse(BaseModel):
     prediction: str

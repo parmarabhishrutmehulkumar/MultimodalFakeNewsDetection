@@ -4,15 +4,31 @@ import string
 import numpy as np
 import os
 
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+import torch
+
 # Load model and vectorizer once
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model.pkl")
 VECTORIZER_PATH = os.path.join(os.path.dirname(__file__), "vectorizer.pkl")
+BERT_MODEL_PATH = os.path.join(os.path.dirname(__file__), "bert_model")
 
 model = None
 vectorizer = None
+bert_model = None
+bert_tokenizer = None
 
 def load_artifacts():
-    global model, vectorizer
+    global model, vectorizer, bert_model, bert_tokenizer
+    
+    # Try loading BERT first
+    if os.path.exists(BERT_MODEL_PATH):
+        if bert_model is None:
+            print("Loading BERT model...")
+            bert_tokenizer = AutoTokenizer.from_pretrained(BERT_MODEL_PATH)
+            bert_model = AutoModelForSequenceClassification.from_pretrained(BERT_MODEL_PATH)
+            bert_model.eval()
+    
+    # Always load classical model as fallback
     if model is None or vectorizer is None:
         if os.path.exists(MODEL_PATH) and os.path.exists(VECTORIZER_PATH):
             model = pickle.load(open(MODEL_PATH, "rb"))
@@ -33,8 +49,27 @@ def wordopt(text):
 
 def predict_news(text: str):
     load_artifacts()
+    
+    # 1. Try BERT Prediction
+    if bert_model and bert_tokenizer:
+        inputs = bert_tokenizer(text, return_tensors="pt", truncation=True, padding=True, max_length=512)
+        with torch.no_grad():
+            outputs = bert_model(**inputs)
+            probs = torch.nn.functional.softmax(outputs.logits, dim=-1)
+            prediction_class = torch.argmax(probs).item()
+            confidence = probs[0][prediction_class].item()
+            
+        label = "Real" if prediction_class == 1 else "Fake"
+        return {
+            "prediction": label,
+            "confidence": round(float(confidence), 4),
+            "explanation": ["BERT Deep Learning model analyzed semantic context."],
+            "model_type": "BERT"
+        }
+
+    # 2. Fallback to Logistic Regression
     if model is None or vectorizer is None:
-        return {"error": "Model not trained"}
+        return {"error": "No models trained"}
 
     clean_text = wordopt(text)
     xv_text = vectorizer.transform([clean_text])
