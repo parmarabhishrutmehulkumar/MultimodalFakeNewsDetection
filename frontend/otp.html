@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Identity | Veritas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-main: #020617;
+            --bg-card: #1e293b;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --primary: #6366f1;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text);
+        }
+
+        /* CENTER */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        /* HEAD */
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        /* OTP INPUT */
+        .otp-input {
+            width: 100%;
+            padding: 14px;
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 0.5em;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #020617;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #4f46e5;
+        }
+
+        /* LINKS */
+        .link {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: black;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+
+            <h2>Verify Identity</h2>
+            <p id="email-hint">Enter the 6-digit code sent to your email</p>
+
+            <form id="otp-form">
+                <input type="text" id="otp" maxlength="6" class="otp-input" placeholder="000000" required>
+                <button class="btn">Verify Account</button>
+            </form>
+
+            <div class="link">
+                Didn't receive code? <br>
+                <a href="#" onclick="resendOTP()">Resend Code</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/api.js"></script>
+
+    <script>
+        const email = localStorage.getItem('pending_email');
+        if (!email) window.location.href = 'register.html';
+        else document.getElementById('email-hint').textContent = `Sent to ${email}`;
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.innerText = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 3000);
+        }
+
+        document.getElementById('otp-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const otp = document.getElementById('otp').value;
+
+            try {
+                await api.verifyOTP(email, otp);
+                showToast("Verified successfully");
+                setTimeout(() => window.location.href = "login.html", 1500);
+            } catch {
+                showToast("Invalid OTP");
+            }
+        });
+
+        async function resendOTP() {
+            try {
+                await api.forgotPassword(email);
+                showToast("OTP resent");
+            } catch {
+                showToast("Error sending OTP");
+            }
+        }
+    </script>
+
+</body>
+
+</html>

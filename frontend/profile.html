@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Auditor | Veritas</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body onload="checkAuth()" class="animate-fade">
+    <div class="bg-mesh"></div>
+
+    <aside class="nav-sidebar glass-panel">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 4rem;">
+            <img src="logo.png" alt="Veritas" style="height: 32px;">
+            <h2 style="font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em;">VERITAS</h2>
+        </div>
+        
+        <nav style="flex: 1;">
+            <a href="dashboard.html" class="nav-link">
+                <i class="fas fa-grid-2"></i>
+                Command Center
+            </a>
+            <a href="profile.html" class="nav-link active">
+                <i class="fas fa-user-shield"></i>
+                Risk Auditor
+            </a>
+            <div style="margin-top: 2rem; padding: 0 1rem; color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700;">Settings</div>
+            <a href="#" class="nav-link">
+                <i class="fas fa-history"></i>
+                Audit History
+            </a>
+        </nav>
+
+        <a href="#" class="nav-link" onclick="api.logout()" style="margin-top: auto; color: var(--error);">
+            <i class="fas fa-power-off"></i>
+            Sign Out
+        </a>
+    </aside>
+
+    <main class="dashboard-layout">
+        <header style="margin-bottom: 4rem;">
+            <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em;">Digital Identity Audit</h1>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Evaluate social media personas for bot-like patterns and synthetic risk.</p>
+        </header>
+
+        <div style="display: grid; grid-template-columns: 450px 1fr; gap: 2.5rem; align-items: start;">
+            <div class="glass-panel" style="padding: 2.5rem; border-radius: 28px;">
+                <h3 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fas fa-fingerprint" style="color: var(--primary);"></i> Identity Parameters
+                </h3>
+                <form id="profile-form">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="font-size: 0.875rem; font-weight: 700; color: var(--text-secondary);">Handle / Username</label>
+                        <input type="text" id="username" class="input-field" placeholder="@truth_seeker" required>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label style="font-size: 0.875rem; font-weight: 700; color: var(--text-secondary);">Followers</label>
+                            <input type="number" id="followers" class="input-field" value="0">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.875rem; font-weight: 700; color: var(--text-secondary);">Following</label>
+                            <input type="number" id="following" class="input-field" value="0">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.875rem; font-weight: 700; color: var(--text-secondary);">Engagement</label>
+                            <input type="number" id="posts" class="input-field" value="0">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.875rem; font-weight: 700; color: var(--text-secondary);">Account Age</label>
+                            <input type="number" id="age" class="input-field" value="0">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-premium btn-primary" style="width: 100%; justify-content: center; padding: 1rem;">
+                        <i class="fas fa-radar"></i> Initialize Audit
+                    </button>
+                </form>
+            </div>
+
+            <div id="result-area" class="hidden animate-fade">
+                <div class="glass-panel" style="padding: 2.5rem; border-radius: 28px; min-height: 500px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                        <h3 style="margin: 0;">Audit Intelligence Report</h3>
+                        <span id="res-badge" class="status-badge">Analyzing</span>
+                    </div>
+
+                    <div style="text-align: center; margin-bottom: 3rem;">
+                        <div style="position: relative; display: inline-block;">
+                            <svg width="160" height="160" viewBox="0 0 160 160">
+                                <circle cx="80" cy="80" r="70" fill="none" stroke="var(--border-subtle)" stroke-width="12"></circle>
+                                <circle id="score-circle" cx="80" cy="80" r="70" fill="none" stroke="var(--primary)" stroke-width="12" stroke-dasharray="440" stroke-dashoffset="440" stroke-linecap="round" style="transition: stroke-dashoffset 1.5s ease-out; transform: rotate(-90deg); transform-origin: 50% 50%;"></circle>
+                            </svg>
+                            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                <div id="res-score" style="font-size: 2.5rem; font-weight: 900; line-height: 1;">0</div>
+                                <div style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 800; margin-top: 0.25rem;">Risk Score</div>
+                            </div>
+                        </div>
+                        <h2 id="res-prediction" style="font-size: 2rem; font-weight: 800; margin-top: 1.5rem;">Evaluating...</h2>
+                    </div>
+
+                    <div style="padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 20px; border: 1px solid var(--border-subtle);">
+                        <h4 style="margin-bottom: 1rem; font-size: 0.875rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">AI Findings</h4>
+                        <div id="res-details" style="color: var(--text-primary); line-height: 1.7; font-size: 0.95rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script>
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `premium-toast show ${type}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 500); }, 3000);
+        }
+
+        document.getElementById('profile-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                username: document.getElementById('username').value,
+                followers: parseInt(document.getElementById('followers').value),
+                following: parseInt(document.getElementById('following').value),
+                posts: parseInt(document.getElementById('posts').value),
+                account_age_days: parseInt(document.getElementById('age').value)
+            };
+
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = '<div class="loader"></div> Auditing...';
+            btn.disabled = true;
+
+            try {
+                const result = await api.verifyProfile(data);
+                displayResult(result);
+            } catch (err) {
+            } finally {
+                btn.innerHTML = '<i class="fas fa-radar"></i> Initialize Audit';
+                btn.disabled = false;
+            }
+        });
+
+        function displayResult(data) {
+            document.getElementById('result-area').classList.remove('hidden');
+            document.getElementById('res-prediction').textContent = data.prediction;
+            document.getElementById('res-score').textContent = data.risk_score;
+            
+            const circle = document.getElementById('score-circle');
+            const offset = 440 - (440 * data.risk_score) / 100;
+            circle.style.strokeDashoffset = offset;
+
+            const isSafe = data.prediction.toLowerCase().includes('genuine');
+            const badge = document.getElementById('res-badge');
+            badge.className = 'status-badge ' + (isSafe ? 'badge-real' : 'badge-fake');
+            badge.textContent = isSafe ? 'Verified Person' : 'High Risk Profile';
+            circle.style.stroke = isSafe ? 'var(--success)' : 'var(--error)';
+
+            let html = '<ul style="padding-left: 1.5rem; list-style-type: circle;">';
+            data.explanation.forEach(exp => html += `<li style="margin-bottom: 0.5rem;">${exp}</li>`);
+            html += '</ul>';
+            document.getElementById('res-details').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

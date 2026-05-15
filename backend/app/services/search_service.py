@@ -14,7 +14,12 @@ TRUSTED_DOMAINS = [
     "bloomberg.com",
     "npr.org",
     "indianexpress.com",
-    "thehindu.com"
+    "thehindu.com",
+    "ndtv.com",
+    "zeenews.india.com",
+    "timesofindia.indiatimes.com",
+    "x.com ",
+    "economictimes.indiatimes.com"
 ]
 
 def verify_on_web(text: str, num_results: int = 5):

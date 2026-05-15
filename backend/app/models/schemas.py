@@ -2,6 +2,33 @@ from pydantic import BaseModel, Field
 from typing import List, Optional
 from datetime import datetime
 
+class UserCreate(BaseModel):
+    email: str
+    full_name: str
+    password: str
+
+class UserLogin(BaseModel):
+    email: str
+    password: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class OTPVerify(BaseModel):
+    email: str
+    otp_code: str
+
+class PasswordReset(BaseModel):
+    email: str
+    otp_code: str
+    new_password: str
+
+class UserResponse(BaseModel):
+    email: str
+    full_name: str
+    is_verified: bool
+
 class NewsRequest(BaseModel):
     text: str = Field(..., min_length=10)
 

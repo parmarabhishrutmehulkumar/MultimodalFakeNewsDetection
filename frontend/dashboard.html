@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Veritas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #020617;
+            --bg-card: #1e293b;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --primary: #6366f1;
+            --border: #334155;
+            --success: #22c55e;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text);
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: var(--bg-card);
+            padding: 2rem 1.5rem;
+            height: 100vh;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            margin-bottom: 3rem;
+        }
+
+        .logo img {
+            width: 30px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #020617;
+            color: var(--text);
+        }
+
+        .logout {
+            margin-top: auto;
+            color: var(--error);
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            padding: 2.5rem;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .user {
+            background: var(--bg-card);
+            padding: 10px 16px;
+            border-radius: 10px;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            cursor: pointer;
+        }
+
+        .tab.active {
+            background: var(--primary);
+        }
+
+        /* CARD */
+        .card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        /* INPUT */
+        textarea,
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #020617;
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        /* BUTTON */
+        .btn {
+            background: var(--primary);
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #4f46e5;
+        }
+
+        /* RESULT */
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #020617;
+            border-radius: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="logo.png">
+            VERITAS
+        </div>
+
+        <a class="nav-link active">Dashboard</a>
+        <a class="nav-link">Profile</a>
+        <a class="nav-link logout" onclick="api.logout()">Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="header">
+            <div>
+                <h1>Verification Engine</h1>
+                <p style="color: var(--muted)">Analyze fake news, images & profiles</p>
+            </div>
+
+            <div class="user" id="user-name">Loading...</div>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('text')" id="tab-text">Text</div>
+            <div class="tab" onclick="switchTab('image')" id="tab-image">Image</div>
+        </div>
+
+        <!-- CARD -->
+        <div class="card">
+
+            <!-- TEXT -->
+            <div id="section-text">
+                <textarea id="news-text" rows="8" placeholder="Paste news text..."></textarea>
+                <button class="btn" onclick="runTextVerification()">Verify</button>
+            </div>
+
+            <!-- IMAGE -->
+            <div id="section-image" class="hidden">
+                <input type="file" id="image-input">
+                <button class="btn" onclick="runImageVerification()">Analyze Image</button>
+            </div>
+
+            <!-- RESULT -->
+            <div id="result-area" class="result hidden">
+                <h3 id="res-prediction"></h3>
+                <p id="res-confidence"></p>
+                <div id="res-details"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/api.js"></script>
+
+    <script>
+        function switchTab(tab) {
+            document.getElementById('section-text').classList.toggle('hidden', tab !== 'text');
+            document.getElementById('section-image').classList.toggle('hidden', tab !== 'image');
+
+            document.getElementById('tab-text').classList.toggle('active', tab === 'text');
+            document.getElementById('tab-image').classList.toggle('active', tab === 'image');
+        }
+
+        async function loadUser() {
+            try {
+                const user = await api.getProfile();
+                document.getElementById('user-name').textContent = user.full_name;
+            } catch (err) {
+                console.error("Auth failed:", err);
+            }
+        }
+        loadUser();
+
+        async function runTextVerification() {
+            const text = document.getElementById('news-text').value;
+            if (!text) return;
+            
+            const btn = document.querySelector('button[onclick="runTextVerification()"]');
+            btn.innerText = "Analyzing...";
+            btn.disabled = true;
+
+            try {
+                const res = await api.verifyNews(text);
+                displayResult(res);
+            } catch (err) {
+                alert("Verification failed");
+            } finally {
+                btn.innerText = "Verify";
+                btn.disabled = false;
+            }
+        }
+
+        async function runImageVerification() {
+            const file = document.getElementById('image-input').files[0];
+            if (!file) return alert("Select an image first");
+
+            const btn = document.querySelector('button[onclick="runImageVerification()"]');
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+                const res = await api.verifyImage(formData);
+                displayResult(res);
+            } catch (err) {
+                alert("Forensic audit failed");
+            } finally {
+                btn.innerText = "Analyze Image";
+                btn.disabled = false;
+            }
+        }
+
+        function displayResult(data) {
+            const area = document.getElementById('result-area');
+            area.classList.remove('hidden');
+
+            const prediction = document.getElementById('res-prediction');
+            prediction.textContent = data.prediction;
+            prediction.style.color = data.prediction.toLowerCase().includes('real') ? 'var(--success)' : 'var(--error)';
+
+            document.getElementById('res-confidence').textContent =
+                "Confidence: " + Math.round(data.confidence * 100) + "%";
+
+            let details = "";
+            if (data.explanation) {
+                details = data.explanation.join("<br>• ");
+            } else if (data.ela_score) {
+                details = `ELA Score: ${data.ela_score}<br>Possible digital manipulation detected in bitstream.`;
+            }
+            document.getElementById('res-details').innerHTML = details;
+            
+            area.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+
+</html>

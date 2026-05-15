@@ -1,103 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veritas | Misinformation Detection System</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Veritas | Multimodal Fake News Detection</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #06b6d4;
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #3a3a3a, #5319b1);
+            color: var(--text);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 8%;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .logo img {
+            width: 32px;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 20px auto;
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        /* BUTTONS */
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .primary:hover {
+            background: #4338ca;
+        }
+
+        .secondary {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .secondary:hover {
+            background: #f1f5f9;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 2.5rem;
+        }
+
+        .features p {
+            margin-top: 10px;
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 50px;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+            background: white;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .icon {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* STATS */
+        .stats {
+            background: var(--primary);
+            color: white;
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .stats h3 {
+            font-size: 2.5rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+
+            .grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <div class="glass-container">
-        <header>
-            <div class="logo">
-                <span class="logo-icon">🛡️</span>
-                <h1>VERITAS</h1>
-            </div>
-            <p class="tagline">Production-Grade AI Misinformation Guard</p>
-        </header>
 
-        <nav class="tabs">
-            <button class="tab-btn active" data-tab="news">
-                <i class="fas fa-newspaper"></i> News Verify
-            </button>
-            <button class="tab-btn" data-tab="profile">
-                <i class="fas fa-user-shield"></i> Profile Audit
-            </button>
-            <button class="tab-btn" data-tab="image">
-                <i class="fas fa-image"></i> Image Forensic
-            </button>
-        </nav>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="">
+            VERITAS
+        </div>
 
-        <main class="content">
-            <!-- News Section -->
-            <section id="news" class="tab-content active">
-                <div class="input-group">
-                    <label for="news-text">Analyze News Article Content</label>
-                    <textarea id="news-text" placeholder="Paste the news text here... (minimum 10 words)"></textarea>
-                    <button id="check-news-btn" class="primary-btn">Verify Authenticity</button>
-                </div>
-                <div id="news-result" class="result-card hidden"></div>
-            </section>
-
-            <!-- Profile Section -->
-            <section id="profile" class="tab-content">
-                <div class="grid-form">
-                    <div class="input-field">
-                        <label>Username</label>
-                        <input type="text" id="prof-username" placeholder="@username">
-                    </div>
-                    <div class="input-field">
-                        <label>Followers</label>
-                        <input type="number" id="prof-followers" value="0">
-                    </div>
-                    <div class="input-field">
-                        <label>Following</label>
-                        <input type="number" id="prof-following" value="0">
-                    </div>
-                    <div class="input-field">
-                        <label>Posts</label>
-                        <input type="number" id="prof-posts" value="0">
-                    </div>
-                    <div class="input-field">
-                        <label>Account Age (Days)</label>
-                        <input type="number" id="prof-age" value="0">
-                    </div>
-                </div>
-                <button id="check-profile-btn" class="primary-btn">Analyze Profile Risk</button>
-                <div id="profile-result" class="result-card hidden"></div>
-            </section>
-
-            <!-- Image Section -->
-            <section id="image" class="tab-content">
-                <div class="upload-area" id="drop-zone">
-                    <i class="fas fa-cloud-upload-alt"></i>
-                    <p>Drag & Drop or Click to Upload Image</p>
-                    <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 5px;">Supports: JPG, PNG, WEBP, BMP, TIFF, GIF</p>
-                    <input type="file" id="image-upload" accept="image/*" hidden>
-                </div>
-                <div id="image-preview" class="hidden">
-                    <img src="" alt="Preview">
-                    <button id="check-image-btn" class="primary-btn">Run Forensic Analysis</button>
-                </div>
-                <div id="image-result" class="result-card hidden"></div>
-            </section>
-        </main>
-
-        <footer>
-            <div class="db-status">
-                <span class="status-dot"></span> System Online
-            </div>
-        </footer>
+        <div class="nav-links">
+            <a href="#">Features</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
     </div>
 
-    <!-- Notification system -->
-    <div id="toast" class="toast"></div>
+    <!-- HERO -->
+    <section class="hero">
+        <h1>
+            Verify Truth Across <br>
+            <span class="gradient-text">Text, Images & Identity</span>
+        </h1>
 
-    <script src="js/main.js"></script>
-    <script src="js/news.js"></script>
-    <script src="js/profile.js"></script>
-    <script src="js/image.js"></script>
+        <p>
+            A multimodal AI system designed to detect fake news,
+            manipulated media, and suspicious profiles with intelligent analysis.
+        </p>
+
+        <div class="buttons">
+            <a href="register.html" class="btn primary">Get Started</a>
+            <a href="#" class="btn secondary">Learn More</a>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <h2>One Platform. Three Powerful Engines.</h2>
+        <p>Analyze misinformation across multiple data sources using AI</p>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon"><i class="fas fa-newspaper"></i></div>
+                <h3>Text Analysis</h3>
+                <p>Detect fake or biased news using NLP models trained on large datasets.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fas fa-image"></i></div>
+                <h3>Image Forensics</h3>
+                <p>Identify manipulated or edited images using AI-based detection techniques.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fas fa-user-shield"></i></div>
+                <h3>Profile Analysis</h3>
+                <p>Evaluate social media profiles to detect bots and suspicious activity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div>
+                <h3>3+</h3>
+                <p>Detection Modules</p>
+            </div>
+            <div>
+                <h3>AI-Based</h3>
+                <p>Analysis System</p>
+            </div>
+            <div>
+                <h3>Real-Time</h3>
+                <p>Processing</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 Veritas AI — Multimodal Fake News Detection System
+    </div>
+
 </body>
+
 </html>

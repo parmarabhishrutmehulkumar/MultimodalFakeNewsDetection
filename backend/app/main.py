@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
-from .routes import news, profile, image, feedback
+from .routes import news, profile, image, feedback, auth, user
 from ..db.database import engine, Base
 from ml.news_model.predict import load_artifacts
 from ml.profile_model.predict import load_profile_model
@@ -38,6 +38,8 @@ app.add_middleware(
 )
 
 # Include routers
+app.include_router(auth.router)
+app.include_router(user.router)
 app.include_router(news.router)
 app.include_router(profile.router)
 app.include_router(image.router)
